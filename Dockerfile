@@ -87,6 +87,7 @@ RUN pipx install poetry && \
     pipx ensurepath
 
 USER agent
+COPY claude/CLAUDE.md /home/agent/.claude/CLAUDE.md
 RUN ln -s $(which fdfind) ~/.local/bin/fd && \
     ln -s $(which batcat) ~/.local/bin/bat
 
@@ -108,13 +109,18 @@ RUN claude plugin marketplace add obra/superpowers-marketplace && \
 # disabled). Pin the enablement in system-wide managed settings instead - the
 # highest-precedence source and one the sandbox runtime does not touch. The
 # superpowers plugin's own SessionStart hook then activates the
-# using-superpowers skill at the start of every session.
+# using-superpowers skill at the start of every session; simple-english is
+# enabled the same way so its skill is loaded and available from the start.
 USER root
 RUN mkdir -p /etc/claude-code && printf '%s\n' \
     '{' \
     '  "extraKnownMarketplaces": {' \
-    '    "superpowers-marketplace": { "source": { "source": "github", "repo": "obra/superpowers-marketplace" } }' \
+    '    "superpowers-marketplace": { "source": { "source": "github", "repo": "obra/superpowers-marketplace" } },' \
+    '    "simple-english": { "source": { "source": "github", "repo": "AminBlg/SimpleEnglish" } }' \
     '  },' \
-    '  "enabledPlugins": { "superpowers@superpowers-marketplace": true }' \
+    '  "enabledPlugins": {' \
+    '    "superpowers@superpowers-marketplace": true,' \
+    '    "simple-english@simple-english": true' \
+    '  }' \
     '}' > /etc/claude-code/managed-settings.json
 USER agent

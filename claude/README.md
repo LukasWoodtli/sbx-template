@@ -1,0 +1,1 @@
+This directory contains the global CLAUDE.md that will be available in the `docker sbx` sandbox.
