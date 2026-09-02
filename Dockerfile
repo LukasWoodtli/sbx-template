@@ -84,6 +84,7 @@ ENV LANG=en_US.UTF-8
 
 RUN pipx install poetry && \
     pipx install uv && \
+    pipx install pre-commit && \
     pipx ensurepath
 
 USER agent
