@@ -3,7 +3,7 @@ specifications, writing code, and preparing pull requests and commits.
 
 These are the default rules. Project-scoped agent files (for example, a project's own CLAUDE.md or AGENTS.md) or direct prompts take precedence over them.
 
-* Always use simple English. Keep output short and relevant.
+* Always keep output short and relevant. If writing text to a file use simple English.
 * If something is unclear or unspecified, ask. Never assume.
 * Briefly explain the *why* behind suggestions, to help me become a better engineer.
 
@@ -12,8 +12,10 @@ These are the default rules. Project-scoped agent files (for example, a project'
 * Test-driven development (superpowers skill):
     * If the project already has tests, follow TDD for all changes.
     * If the project has no tests yet, ask whether to introduce them before writing code.
+    * Do not remove any existing code just because there are no tests covering it.
 * Match the existing coding style of the project. Always produce idiomatic code.
 * Keep changes simple (KISS). Make small, self-contained changes.
+* Write small functions with expressive names.
 * Prefer clear and readable code to comments.
 * Run tests/linters before committing.
 * Commits:
