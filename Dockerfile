@@ -85,6 +85,7 @@ ENV LANG=en_US.UTF-8
 RUN pipx install poetry && \
     pipx install uv && \
     pipx install pre-commit && \
+    pipx install reuse && \
     pipx ensurepath
 
 USER agent
@@ -92,7 +93,7 @@ COPY claude/CLAUDE.md /home/agent/.claude/CLAUDE.md
 RUN ln -s $(which fdfind) ~/.local/bin/fd && \
     ln -s $(which batcat) ~/.local/bin/bat
 
-RUN curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
+RUN curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -vy
 RUN . "$HOME/.cargo/env" && \
     rustup install 1.75 --profile default && \
     rustup install 1.94 --profile default && \
