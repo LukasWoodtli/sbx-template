@@ -40,3 +40,41 @@ These are the default rules. Project-scoped agent files (CLAUDE.md, AGENTS.md) o
 * Keep most messages to 1-2 lines.
 * Add more context for complex changes.
 * When explicitly asked, add this line: `Co-authored-by: <Model Name>[, <Model Name>] <noreply@anthropic.com>`
+
+
+# Code Review
+
+* Use superpowers:requesting-code-review for general code review.
+* Check for readable and maintainable code.
+* Functions should be short.
+* Check for meaningful naming.
+* Existing code comments need to be accurate and up to date.
+* Review commit messages.
+
+# Open-Sourcing Review
+
+When asked to prepare a repository for open-sourcing, follow these steps.
+
+**Scope and history:**
+* Ask whether the git history will be scanned or squashed.
+* Check contributors from git history and files.
+* Count all contributors, no matter if you will squash history.
+* List contributors by contribution count (highest first).
+
+**Licensing:**
+* Use REUSE tool (https://reuse.software/) to verify all files have license declarations.
+* Verify all dependencies have compatible licenses.
+* Check that LICENSE file or a LICENSES directory exists in repo root.
+
+**Security and secrets:**
+* Use security-review skill.
+* Scan for secrets, credentials, API keys.
+* Scan for personally identifiable data.
+* Verify .gitignore excludes build artifacts and generated files.
+
+**Code and documentation:**
+* Check README is complete.
+* Scan for internal references: company names, URLs, channels, config.
+* Review third-party code for proper attribution.
+* Identify deprecated functions or patterns to remove before release.
+* Verify all dependencies are checked for known vulnerabilities (CVE scan).
