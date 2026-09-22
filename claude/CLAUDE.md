@@ -50,6 +50,8 @@ These are the default rules. Project-scoped agent files (CLAUDE.md, AGENTS.md) o
 * Check for meaningful naming.
 * Existing code comments need to be accurate and up to date.
 * Review commit messages.
+* If pre-commit is configured, run it.
+* Run zizmor for GitHub Actions.
 
 # Open-Sourcing Review
 
@@ -71,6 +73,7 @@ When asked to prepare a repository for open-sourcing, follow these steps.
 * Scan for secrets, credentials, API keys.
 * Scan for personally identifiable data.
 * Verify .gitignore excludes build artifacts and generated files.
+* Use the trufflesecurity/trufflehog:latest Docker image for scans.
 
 **Code and documentation:**
 * Check README is complete.
