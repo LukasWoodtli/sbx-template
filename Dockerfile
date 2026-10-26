@@ -115,9 +115,7 @@ RUN curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -vy && 
 RUN claude plugin marketplace add obra/superpowers-marketplace && \
     claude plugin install superpowers@superpowers-marketplace && \
     claude plugin marketplace add AminBlg/SimpleEnglish && \
-    claude plugin install simple-english@simple-english && \
-    claude plugin marketplace add ayghri/i-have-adhd && \
-    claude plugin install i-have-adhd@i-have-adhd
+    claude plugin install simple-english@simple-english
 
 
 # `sbx run` overwrites ~/.claude/settings.json on every sandbox start, which
@@ -133,13 +131,11 @@ RUN mkdir -p /etc/claude-code && printf '%s\n' \
     '{' \
     '  "extraKnownMarketplaces": {' \
     '    "superpowers-marketplace": { "source": { "source": "github", "repo": "obra/superpowers-marketplace" } },' \
-    '    "simple-english": { "source": { "source": "github", "repo": "AminBlg/SimpleEnglish" } },' \
-    '    "i-have-adhd": { "source": { "source": "github", "repo": "ayghri/i-have-adhd" } }' \
+    '    "simple-english": { "source": { "source": "github", "repo": "AminBlg/SimpleEnglish" } }' \
     '  },' \
     '  "enabledPlugins": {' \
     '    "superpowers@superpowers-marketplace": true,' \
-    '    "simple-english@simple-english": true,' \
-    '    "i-have-adhd@i-have-adhd": true' \
+    '    "simple-english@simple-english": true' \
     '  }' \
     '}' > /etc/claude-code/managed-settings.json
 USER agent
