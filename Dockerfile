@@ -135,7 +135,8 @@ RUN mkdir -p /etc/claude-code && printf '%s\n' \
     '  },' \
     '  "enabledPlugins": {' \
     '    "superpowers@superpowers-marketplace": true,' \
-    '    "simple-english@simple-english": true' \
+    '    "simple-english@simple-english": true,' \
+    '    "rust-analyzer-lsp": true' \
     '  }' \
     '}' > /etc/claude-code/managed-settings.json
 USER agent
