@@ -104,8 +104,8 @@ RUN ln -s $(which fdfind) ~/.local/bin/fd && \
 RUN mkdir -p /home/agent/.screen && chmod 700 /home/agent/.screen && \
     echo 'export SCREENDIR="$HOME/.screen"' >> /etc/sandbox-persistent.sh
 
-RUN curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -vy
-RUN . "$HOME/.cargo/env" && \
+RUN curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -vy && \
+    . "$HOME/.cargo/env" && \
     rustup install 1.75 --profile default && \
     rustup install 1.94 --profile default && \
     rustup install stable --profile default && \
